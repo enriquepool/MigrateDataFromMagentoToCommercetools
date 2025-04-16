@@ -4,7 +4,13 @@ export async function getProductAttributeOptions(attrId: string | number) {
   if (!attrId) return []
 
   const productAttrOpts = await fetch(
-    MAGENTO_PRODUCT_ATTRIBUTE_OPTIONS_URL(attrId)
+    MAGENTO_PRODUCT_ATTRIBUTE_OPTIONS_URL(attrId),
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: process.env.MAGENTO_TOKEN || '',
+      },
+    }
   )
     .then(async (res) => {
       if (!res.ok) {

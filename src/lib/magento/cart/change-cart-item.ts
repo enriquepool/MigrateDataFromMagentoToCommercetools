@@ -8,7 +8,10 @@ export async function changeCartItem(
   try {
     const res = await fetch(MAGENTO_GUEST_CARTS_ITEM_URL(cartId, itemId), {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: process.env.MAGENTO_TOKEN || '',
+      },
       body: JSON.stringify({
         cartItem: {
           qty,

@@ -2,7 +2,12 @@ import { MAGENTO_GUEST_CART_URL } from '../../../constants/magento'
 
 export async function getCart(cartId: string | number) {
   try {
-    const res = await fetch(MAGENTO_GUEST_CART_URL(cartId))
+    const res = await fetch(MAGENTO_GUEST_CART_URL(cartId), {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: process.env.MAGENTO_TOKEN || '',
+      },
+    })
     if (!res.ok) {
       throw new Error('Failed to fetch cart')
     }

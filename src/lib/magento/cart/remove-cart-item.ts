@@ -7,6 +7,10 @@ export async function removeCartItem(
   try {
     const res = await fetch(MAGENTO_GUEST_CARTS_ITEM_URL(cartId, itemId), {
       method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: process.env.MAGENTO_TOKEN || '',
+      },
     })
     if (!res.ok) {
       throw new Error('Failed to remove cart item')

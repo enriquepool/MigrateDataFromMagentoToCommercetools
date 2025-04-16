@@ -7,7 +7,12 @@ import { MAGENTO_PRODUCT_BY_SKU_URL } from '../../constants/magento'
 export async function getProduct(sku: string): Promise<ProductType | null> {
   if (!sku) return null
 
-  const product = await fetch(MAGENTO_PRODUCT_BY_SKU_URL(sku))
+  const product = await fetch(MAGENTO_PRODUCT_BY_SKU_URL(sku), {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: process.env.MAGENTO_TOKEN || '',
+    },
+  })
     .then(async (res) => {
       if (!res.ok) {
         throw new Error('Failed to fetch product by sku')

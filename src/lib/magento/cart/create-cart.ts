@@ -4,7 +4,10 @@ export async function createCart(): Promise<string> {
   try {
     const res = await fetch(MAGENTO_GUEST_CARTS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: process.env.MAGENTO_TOKEN || '',
+      },
       body: JSON.stringify({}),
     })
     if (!res.ok) {

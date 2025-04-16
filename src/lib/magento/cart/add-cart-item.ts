@@ -3,7 +3,10 @@ import { MAGENTO_GUEST_CART_ADD_ITEM_URL } from '../../../constants/magento'
 export async function addCartItem(cartId: string) {
   const requestOptions = {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: process.env.MAGENTO_TOKEN || '',
+    },
     body: JSON.stringify({}),
   }
   try {

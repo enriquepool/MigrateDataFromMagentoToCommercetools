@@ -26,7 +26,12 @@ export async function getProductTypePossibleAttributes(leafCategory: any) {
   const searchCriteria = getProductSearchCriteria(productCategoryId)
   MAGENTO_PRODUCTS_SEARCH_URL.search = qs.stringify(searchCriteria)
 
-  const attributesMap = await fetch(MAGENTO_PRODUCTS_SEARCH_URL.toString())
+  const attributesMap = await fetch(MAGENTO_PRODUCTS_SEARCH_URL.toString(), {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: process.env.MAGENTO_TOKEN || '',
+    },
+  })
     .then(async (r) => {
       if (!r.ok) {
         throw new Error('Failed to fetch data')
